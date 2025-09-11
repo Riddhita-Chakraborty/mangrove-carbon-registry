@@ -1,30 +1,44 @@
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
+import React, { useState } from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import UploadForm from './pages/UploadForm';
 import AdminDashboard from './pages/AdminDashboard';
 import LandingPage from "./components/LandingPage";
+import LoginRegisterPage from "./pages/LoginRegisterPage";
+import Navbar from "./components/Navbar";
 import './App.css';
+
+// Wrapper component to handle conditional navbar
+const AppWrapper = () => {
+  const location = useLocation();
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+  const PrivateRoute = ({ element }) => {
+    return isLoggedIn ? element : <Navigate to="/auth" replace />;
+  };
+
+  // ✅ Show navbar only if path is NOT "/" or "/auth"
+  const showNavbar = location.pathname !== "/" && location.pathname !== "/auth";
+
+  return (
+    <>
+      {showNavbar && <Navbar isLoggedIn={isLoggedIn} />}
+      <Routes>
+        <Route path="/" element={<LandingPage />} />
+        <Route
+          path="/auth"
+          element={<LoginRegisterPage isLoggedIn={isLoggedIn} setIsLoggedIn={setIsLoggedIn} />}
+        />
+        <Route path="/upload" element={<PrivateRoute element={<UploadForm />} />} />
+        <Route path="/admin" element={<PrivateRoute element={<AdminDashboard />} />} />
+      </Routes>
+    </>
+  );
+};
 
 function App() {
   return (
     <Router>
-      <div className="app">
-        {/* Simplified Navbar */}
-        <nav className="navbar">
-          <h1>Mangrove Carbon Registry</h1>
-          <div className="nav-links">
-            <Link to="/upload">Upload</Link>
-            <Link to="/admin">Admin Dashboard</Link>
-          </div>
-        </nav>
-
-        {/* Routes */}
-        <Routes>
-          <Route path="/" element={<LandingPage />} />
-          <Route path="/upload" element={<UploadForm />} />
-          <Route path="/admin" element={<AdminDashboard />} />
-        </Routes>
-      </div>
+      <AppWrapper />
     </Router>
   );
 }
