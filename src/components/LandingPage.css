@@ -1,3 +1,33 @@
+
+/* Import these from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Open+Sans:wght@400;600&display=swap');
+
+body {
+  font-family: 'Open Sans', sans-serif;
+  color: #ede8e8;
+  line-height: 1.6;
+}
+
+.hero-text h1, .about h2, .features h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: #eaeeec;
+}
+
+.hero-text p, .features .card p {
+  font-family: 'Open Sans', sans-serif;
+  font-weight: 400;
+  color: #f3efef;
+}
+
+/* Buttons can use Open Sans or Montserrat for crispness */
+button {
+  font-family: 'Open Sans', sans-serif;
+  font-weight: 600;
+}
+
 .landing-container {
   width: 100%;
   margin: 0 auto;
@@ -11,9 +41,9 @@
   align-items: center;
   justify-content: space-between;
   padding: 60px 10%;
- 
   border-radius: 0 0 40px 40px;
   position: relative;
+  overflow: hidden; /* prevent overlay spill */
 }
 
 /* Add a dark overlay for text readability */
@@ -23,14 +53,18 @@
   top: 0;
   left: 0;
   right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.5); /* dark overlay */
+  height: 60%; /* reduce vertical height of overlay */
+  background: rgba(0, 0, 0, 0.25); /* lighter overlay */
   border-radius: 0 0 40px 40px;
+  z-index: 0;
+  pointer-events: none;
 }
+
 .hero-text {
   max-width: 50%;
   position: relative; /* ensures text sits above overlay */
   z-index: 1;
+  color: white; /* move color here so text is white */
 }
 
 .hero-text h1 {
@@ -44,10 +78,36 @@
 }
 
 .hero-image img {
-  max-width: 450px;
+  max-width: 750px;
+  width: 100%;
+  height: auto;
   border-radius: 20px;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
-  opacity:0.7;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  opacity: 1; /* keep image brightness */
+  filter: brightness(1.05) contrast(1.05); /* optional enhancement */
+}
+
+/* Optional: scale up slightly on hover for subtle effect */
+.hero-image img:hover {
+  transform: scale(1.05);
+}
+
+/* Responsive tweak: stack vertically on small screens */
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    padding: 40px 5%;
+  }
+  .hero-text, .hero-image {
+    max-width: 100%;
+    text-align: center;
+  }
+  .hero-text {
+    margin-bottom: 30px;
+  }
+  .hero-image img {
+    max-width: 90vw;
+  }
 }
 
 /* About Section */

@@ -18,21 +18,21 @@ const LandingPage = () => {
     <div className="landing-container" style={backgroundStyle}>
       {/* Hero Section */}
       <section className="hero">
-        <div className="hero-text">
-          <h1>Blockchain-based Blue Carbon Registry</h1>
-          <p>
-            A transparent and secure MRV system for protecting the
-            <strong> Sundarbans Mangrove Forest</strong>.
-          </p>
-          <button onClick={() => navigate("/upload")}>Get Started</button>
-        </div>
-        <div className="hero-image">
-          <img
-            src="sundarbans.jpg"
-            alt="Mangrove Forest"
-          />
-        </div>
-      </section>
+  <div className="hero-text-overlay">
+    <div className="hero-text">
+      <h1>Blockchain-based Blue Carbon Registry</h1>
+      <p>
+        A transparent and secure MRV system for protecting the
+        <strong> Sundarbans Mangrove Forest</strong>.
+      </p>
+      <button onClick={() => navigate("/upload")}>Get Started</button>
+    </div>
+  </div>
+  <div className="hero-image">
+    <img src="sundarbans.jpg" alt="Mangrove Forest" />
+  </div>
+</section>
+
     </div>
   );
 };

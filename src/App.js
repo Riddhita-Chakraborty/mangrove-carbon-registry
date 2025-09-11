@@ -9,13 +9,13 @@ function App() {
   return (
     <Router>
       <div className="app">
-        {/* Navbar */}
+        {/* Simplified Navbar */}
         <nav className="navbar">
           <h1>Mangrove Carbon Registry</h1>
-          <ul>
-            <li><Link to="/upload">Upload</Link></li>
-            <li><Link to="/admin">Admin Dashboard</Link></li>
-          </ul>
+          <div className="nav-links">
+            <Link to="/upload">Upload</Link>
+            <Link to="/admin">Admin Dashboard</Link>
+          </div>
         </nav>
 
         {/* Routes */}
